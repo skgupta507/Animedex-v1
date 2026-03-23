@@ -1,0 +1,49 @@
+.section {
+  margin-top: 16px;
+  padding: 20px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+.heading {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-display); font-size: 15px; font-weight: 700;
+  color: var(--text-1); margin-bottom: 16px;
+}
+
+/* Setup card */
+.setupCard {
+  padding: 20px; background: var(--bg-elevated);
+  border: 1px dashed var(--border); border-radius: var(--r-md);
+}
+.setupTitle { font-size: 15px; font-weight: 600; color: var(--text-1); margin-bottom: 8px; }
+.setupDesc  { font-size: 13px; color: var(--text-2); margin-bottom: 14px; line-height: 1.6; }
+.setupDesc code, .setupSteps code {
+  background: rgba(255,255,255,.07); padding: 1px 6px;
+  border-radius: 4px; font-size: 12px; color: var(--accent);
+}
+.setupSteps { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.setupSteps li { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+.setupSteps a  { color: var(--accent); }
+
+/* Load prompt */
+.loadPrompt {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 14px; padding: 28px;
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: var(--r-md); text-align: center;
+}
+.loadPrompt p { font-size: 14px; color: var(--text-2); }
+.loadBtn {
+  padding: 10px 24px; background: var(--accent); color: #fff;
+  border-radius: var(--r-md); font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: opacity .2s;
+}
+.loadBtn:hover { opacity: .88; }
+
+/* Disqus */
+.disqusWrap { min-height: 200px; }
+.loadingRow {
+  display: flex; align-items: center; gap: 12px;
+  padding: 20px; color: var(--text-3); font-size: 13px;
+}
+.thread { color-scheme: dark; }

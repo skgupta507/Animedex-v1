@@ -1,0 +1,17 @@
+.section { margin-bottom: 28px; }
+.header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.viewAll {
+  display:flex; align-items:center; gap:5px;
+  font-size:13px; font-weight:500; color:var(--accent); transition:gap .2s;
+}
+.viewAll:hover { gap:8px; }
+.row { padding-bottom: 4px; }
+.skelCard { flex-shrink:0; width:158px; }
+.skelPoster { width:100%; aspect-ratio:2/3; border-radius:var(--r-md); }
+.skelLine   { height:11px; border-radius:4px; }
+.empty {
+  display:flex; align-items:center; gap:12px;
+  padding: 16px 0; font-size: 13px; color: var(--text-3);
+}
+.emptyLink { color:var(--accent); font-size:13px; font-weight:500; transition:opacity .2s; }
+.emptyLink:hover { opacity:.8; }

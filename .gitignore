@@ -1,0 +1,17 @@
+# deps
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+.next/
+out/
+
+# env files
+.env
+.env.local
+.env.production
+
+# misc
+.DS_Store
+*.log

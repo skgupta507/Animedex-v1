@@ -1,0 +1,45 @@
+.page { padding-top:36px; padding-bottom:60px; }
+.layout { display:grid; grid-template-columns:200px 1fr; gap:28px; align-items:start; }
+
+.sidebar {
+  position:sticky; top:calc(var(--nav-h) + 16px);
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--r-lg); padding:14px 10px;
+  max-height:calc(100vh - var(--nav-h) - 40px); overflow-y:auto;
+}
+.sideTitle {
+  font-family:var(--font-display); font-size:11px; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--text-3);
+  padding:0 8px; margin-bottom:10px;
+}
+.catList { display:flex; flex-direction:column; gap:1px; }
+.divider { padding:10px 8px 4px; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--text-3); }
+.catBtn {
+  width:100%; text-align:left; padding:7px 10px;
+  border-radius:var(--r-sm); font-size:13px; color:var(--text-2); transition:.15s;
+}
+.catBtn:hover { background:var(--bg-elevated); color:var(--text-1); }
+.catActive { background:var(--bg-elevated)!important; color:var(--accent)!important; font-weight:600; }
+
+.main { min-width:0; }
+.pageHeader { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+.count { font-size:13px; color:var(--text-3); }
+
+.errorMsg { color:#f87171; background:rgba(248,113,113,.1); border:1px solid rgba(248,113,113,.2); border-radius:var(--r-md); padding:14px 18px; font-size:14px; margin-bottom:18px; }
+.skelGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(152px,1fr)); gap:16px; }
+
+.pagination { display:flex; gap:5px; justify-content:center; margin-top:44px; flex-wrap:wrap; }
+.pgBtn { padding:7px 13px; border-radius:var(--r-sm); font-size:13px; font-weight:500; background:var(--bg-elevated); color:var(--text-2); border:1px solid var(--border); transition:.18s; }
+.pgBtn:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+.pgBtn:disabled { opacity:.35; cursor:default; }
+.pgActive { background:var(--accent)!important; color:#fff!important; border-color:var(--accent)!important; }
+.ellipsis { padding:7px 3px; color:var(--text-3); font-size:13px; }
+
+@media(max-width:768px) {
+  .layout { grid-template-columns:1fr; }
+  .sidebar { position:static; max-height:none; display:flex; flex-direction:row; align-items:center; flex-wrap:wrap; gap:5px; padding:10px; }
+  .sideTitle { display:none; }
+  .catList { flex-direction:row; flex-wrap:wrap; gap:5px; }
+  .divider { display:none; }
+  .catBtn { width:auto; padding:5px 13px; font-size:12.5px; }
+}

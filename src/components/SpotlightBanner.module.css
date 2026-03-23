@@ -1,0 +1,93 @@
+.banner {
+  position: relative; height: 520px; overflow: hidden;
+  margin-top: calc(-1 * var(--nav-h));
+}
+.bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center top;
+  animation: fadeIn .9s ease;
+}
+.gradient {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7,8,13,.97) 0%, rgba(7,8,13,.78) 48%, rgba(7,8,13,.1) 100%),
+    linear-gradient(0deg, rgba(7,8,13,1) 0%, transparent 38%);
+}
+/* Content is a flex column — buttons are always at bottom */
+.content {
+  position: absolute; left: max(22px, calc((100vw - 1380px)/2));
+  top: var(--nav-h); bottom: 32px;
+  max-width: 560px;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;        /* stick to bottom so buttons never hide */
+  gap: 10px;
+  z-index: 2;
+  animation: slideUp .55s cubic-bezier(.16,1,.3,1) both;
+}
+.rankBadge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--accent);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 3vw, 36px);
+  font-weight: 800; line-height: 1.15; letter-spacing: -.4px;
+  /* Clamp to 2 lines max */
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.desc {
+  font-size: 13.5px; color: var(--text-2); line-height: 1.65;
+  /* Hard clamp — never more than 3 lines */
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.tags { display: flex; gap: 7px; flex-wrap: wrap; }
+.epBadges { display: flex; gap: 7px; }
+.actions {
+  display: flex; gap: 11px; align-items: center;
+  /* Never hidden by anything above — flex puts this last */
+  flex-shrink: 0;
+}
+.btnPlay {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 24px; border-radius: var(--r-md);
+  background: var(--accent); color: #fff;
+  font-weight: 600; font-size: 14.5px;
+  box-shadow: 0 4px 24px var(--accent-glow); transition: .2s; flex-shrink: 0;
+}
+.btnPlay:hover { transform: translateY(-2px); box-shadow: 0 8px 36px var(--accent-glow); }
+.btnInfo {
+  display: inline-flex; align-items: center;
+  padding: 11px 20px; border-radius: var(--r-md);
+  background: rgba(255,255,255,.09); border: 1px solid var(--border-hi);
+  font-weight: 500; font-size: 14.5px; backdrop-filter: blur(8px);
+  transition: .2s; flex-shrink: 0;
+}
+.btnInfo:hover { background: rgba(255,255,255,.15); }
+.dots {
+  position: absolute; bottom: 22px;
+  left: max(22px, calc((100vw - 1380px)/2));
+  display: flex; gap: 5px; z-index: 3;
+}
+.dot { width: 6px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.25); transition: .3s; }
+.dotActive { width: 20px; background: var(--accent); }
+/* Skeleton & empty */
+.skeleton {
+  height: 520px; margin-top: calc(-1 * var(--nav-h));
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-elevated) 50%, var(--bg-card) 75%);
+  background-size: 600px 100%; animation: shimmer 1.4s infinite linear;
+}
+.empty {
+  height: 400px; margin-top: calc(-1 * var(--nav-h));
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.emptyInner { text-align: center; }
+.emptyTitle { font-family: var(--font-display); font-size: clamp(28px,5vw,48px); font-weight: 800; color: var(--text-1); margin-bottom: 10px; }
+.emptyDesc  { font-size: 16px; color: var(--text-2); margin-bottom: 24px; }
+.emptyBtn   { display: inline-flex; align-items: center; padding: 12px 28px; background: var(--accent); color: #fff; border-radius: var(--r-md); font-weight: 600; font-size: 15px; box-shadow: 0 4px 20px var(--accent-glow); transition: .2s; }
+.emptyBtn:hover { transform: translateY(-2px); }
+@media (max-width: 600px) {
+  .banner  { height: 420px; }
+  .content { left: 16px; right: 16px; max-width: 100%; }
+}
